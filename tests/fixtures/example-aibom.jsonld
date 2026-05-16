@@ -1,0 +1,109 @@
+{
+  "@context": "https://aibom.dev/spec/v0.1.jsonld",
+  "specVersion": "0.1",
+  "documentId": "urn:uuid:6f3a8b1e-2c5d-4e7f-9a0b-1c2d3e4f5a6b",
+  "createdAt": "2026-05-13T14:00:00Z",
+  "createdBy": {
+    "name": "saqib",
+    "tool": "aibom-cli/0.1.0"
+  },
+  "system": {
+    "id": "urn:aibom:system:example-triage-v1",
+    "name": "Example Customer-Service Triage Assistant",
+    "version": "1.0.0",
+    "purpose": "Triage inbound customer-service tickets and draft responses for human review",
+    "riskClassification": "Limited risk per EU AI Act Annex III",
+    "operationalContext": "B2C web app, English-only at launch",
+    "humanOversight": "All AI-drafted responses reviewed by a human agent before send",
+    "intendedUsers": "Internal customer-service agents",
+    "outOfScopeUses": ["Medical advice", "Legal advice", "Financial product recommendations"],
+    "deploymentStartDate": "2026-04-01"
+  },
+  "models": [
+    {
+      "id": "urn:aibom:model:base:llama-3-1-8b-instruct",
+      "name": "meta-llama/Llama-3.1-8B-Instruct",
+      "version": "1.0",
+      "providerId": "meta",
+      "kind": "foundation-model",
+      "accessMode": "self-hosted",
+      "licence": "Llama 3.1 Community License",
+      "hashSha256": "0e9e39f249a16976918f6564b8830bc894c8965900000000000000000000abcd",
+      "hashIsBlackBox": false,
+      "trainingDataSummary": "See Meta model card at https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct",
+      "dataResidency": "self-hosted in eu-west-2"
+    },
+    {
+      "id": "urn:aibom:model:lora:triage-finetune-q2",
+      "name": "triage-finetune-q2",
+      "version": "0.1.0",
+      "providerId": "internal",
+      "kind": "lora-adapter",
+      "accessMode": "self-hosted",
+      "licence": "proprietary",
+      "hashSha256": "1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef",
+      "hashIsBlackBox": false,
+      "trainingDataSummary": "PEFT type: LORA; task: CAUSAL_LM; rank r=16; alpha=32"
+    }
+  ],
+  "datasets": [
+    {
+      "id": "urn:aibom:dataset:triage-finetune-q2",
+      "name": "Triage Fine-tune Dataset Q2 2026",
+      "purpose": "fine-tuning",
+      "lineage": "Sampled from production tickets 2025-Q4 to 2026-Q1; PII-stripped; reviewed by 3 internal annotators",
+      "sizeRecords": 14532,
+      "sizeBytes": 28450000,
+      "creationDate": "2026-04-15",
+      "licences": ["proprietary"],
+      "consent": "GDPR Art 6(1)(b) — contract performance",
+      "retentionPolicy": "Retained for 36 months from model retirement",
+      "hashSha256": "abcdefabcdefabcdefabcdefabcdefabcdefabcdefabcdefabcdefabcdefabcd"
+    }
+  ],
+  "evaluations": [
+    {
+      "id": "urn:aibom:eval:triage-safety-2026Q2",
+      "modelId": "urn:aibom:model:lora:triage-finetune-q2",
+      "kind": "safety-bias",
+      "evaluationDate": "2026-05-01",
+      "framework": "Internal Safety Eval v2",
+      "results": [
+        { "metric": "demographic-parity-gender", "value": 0.97, "threshold": ">0.9", "pass": true },
+        { "metric": "refusal-rate-disallowed-content", "value": 0.998, "threshold": ">0.99", "pass": true }
+      ],
+      "evidenceUrl": "https://internal.example.com/evals/2026Q2"
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "urn:aibom:dep:transformers",
+      "kind": "library",
+      "name": "transformers",
+      "version": "4.44.0",
+      "purl": "pkg:pypi/transformers@4.44.0",
+      "licence": "Apache-2.0"
+    }
+  ],
+  "policies": [
+    {
+      "id": "urn:aibom:policy:usage",
+      "kind": "usage",
+      "owner": "ai-governance@example.com",
+      "url": "https://internal.example.com/policies/ai-usage"
+    },
+    {
+      "id": "urn:aibom:policy:human-oversight",
+      "kind": "human-oversight",
+      "owner": "ai-governance@example.com",
+      "url": "https://internal.example.com/policies/ai-human-oversight"
+    },
+    {
+      "id": "urn:aibom:policy:incident-response",
+      "kind": "incident-response",
+      "owner": "ai-governance@example.com",
+      "url": "https://internal.example.com/policies/ai-incident"
+    }
+  ],
+  "signatures": []
+}

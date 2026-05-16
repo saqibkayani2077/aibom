@@ -1,0 +1,13 @@
+{
+  "id": "meta-llama/Llama-3.1-8B-Instruct",
+  "modelId": "meta-llama/Llama-3.1-8B-Instruct",
+  "sha": "0e9e39f249a16976918f6564b8830bc894c89659",
+  "pipeline_tag": "text-generation",
+  "tags": ["facebook", "llama", "text-generation", "conversational"],
+  "library_name": "transformers",
+  "license": "llama3.1",
+  "cardData": {
+    "license": "llama3.1",
+    "language": ["en", "de", "fr", "it", "pt", "hi", "es", "th"]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "name": "aibom",
+  "version": "0.1.0",
+  "description": "Reference CLI and TypeScript library for the AI Bill of Materials (AI-BOM) standard. JSON-LD serialisation. Maps to EU AI Act Annex IV, NIST AI RMF, ISO 42001, SPDX 3.0 AI profile.",
+  "license": "Apache-2.0",
+  "author": "Saqib Kayani",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "aibom": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "SPECIFICATION.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "commander": "^12.1.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.5.0",
+    "typescript": "^5.5.4",
+    "vitest": "^2.0.5"
+  },
+  "keywords": [
+    "ai-bom",
+    "aibom",
+    "ai",
+    "bill-of-materials",
+    "sbom",
+    "spdx",
+    "eu-ai-act",
+    "nist-ai-rmf",
+    "iso-42001",
+    "governance",
+    "compliance"
+  ]
+}
